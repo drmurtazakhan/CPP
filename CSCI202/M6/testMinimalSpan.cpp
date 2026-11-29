@@ -1,12 +1,21 @@
-
+// File: testMinimalSpan.cpp
 #include <iostream>
 #include "minimalSpanTreeType.h"
 
 using namespace std;
- 
-int main()  
+
+int main()
 {
-	cout << "See Programming Exercise 4." << endl;
- 
-	return 0;
-} 
+    msTreeType spanTree(10);
+    int sourceVertex = 0;
+
+    spanTree.createSpanningGraph();
+    cout << "Enter source vertex: ";
+    cin >> sourceVertex;
+    cout << endl;
+
+    spanTree.minimalSpanning(sourceVertex);
+    spanTree.printTreeAndWeight();
+
+    return 0;
+}

@@ -1,139 +1,128 @@
+// File: unorderedLinkedList.h
 #ifndef H_UnorderedLinkedList
 #define H_UnorderedLinkedList
- 
+
 #include "linkedList.h"
 
 using namespace std;
- 
+
 template <class Type>
-class unorderedLinkedList: public linkedListType<Type>
+class unorderedLinkedList : public linkedListType<Type>
 {
 public:
     bool search(const Type& searchItem) const;
-    void insertFirst(const Type& newItem); 
+    void insertFirst(const Type& newItem);
     void insertLast(const Type& newItem);
     void deleteNode(const Type& deleteItem);
 };
 
 template <class Type>
-bool unorderedLinkedList<Type>::
-                   search(const Type& searchItem) const
+bool unorderedLinkedList<Type>::search(const Type& searchItem) const
 {
-    nodeType<Type> *current; //pointer to traverse the list
+    nodeType<Type> *current = this->first;
     bool found = false;
 
-    current = this->first; //set current to point to the first node
-
-    while (current != nullptr && !found)    //search the list
-        if (current->info == searchItem) //item is found
+    while (current != nullptr && !found)
+    {
+        if (current->info == searchItem)
             found = true;
         else
-            current = current->link; //make current point to
-                                     //the next node
-    return found; 
-}//end search
+            current = current->link;
+    }
+
+    return found;
+}
 
 template <class Type>
 void unorderedLinkedList<Type>::insertFirst(const Type& newItem)
 {
-    nodeType<Type> *newNode; //pointer to create the new node
+    nodeType<Type> *newNode = new nodeType<Type>;
+    newNode->info = newItem;
+    newNode->link = this->first;
+    this->first = newNode;
+    this->count++;
 
-    newNode = new nodeType<Type>; //create the new node
-
-    newNode->info = newItem;    //store the new item in the node
-    newNode->link = this->first;      //insert newNode before first
-    this->first = newNode;            //make first point to the
-                                //actual first node
-    this->count++;                    //increment count
-
-    if (this->last == nullptr)   //if the list was empty, newNode is also 
-                        //the last node in the list
+    if (this->last == nullptr)
         this->last = newNode;
-}//end insertFirst
+}
 
 template <class Type>
 void unorderedLinkedList<Type>::insertLast(const Type& newItem)
 {
-    nodeType<Type> *newNode; //pointer to create the new node
+    nodeType<Type> *newNode = new nodeType<Type>;
+    newNode->info = newItem;
+    newNode->link = nullptr;
 
-    newNode = new nodeType<Type>; //create the new node
-
-    newNode->info = newItem;     //store the new item in the node
-    newNode->link = nullptr;     //set the link field of newNode
-                                 //to nullptr
-
-    if (this->first == nullptr)  //if the list is empty, newNode is 
-                        //both the first and last node
+    if (this->first == nullptr)
     {
         this->first = newNode;
         this->last = newNode;
-        this->count++;           //increment count
+        this->count++;
     }
-    else    //the list is not empty, insert newNode after last
+    else
     {
-        this->last->link = newNode; //insert newNode after last
-        this->last = newNode; //make last point to the actual 
-                        //last node
-        this->count++;          //increment count
+        this->last->link = newNode;
+        this->last = newNode;
+        this->count++;
     }
-}//end insertLast
-
+}
 
 template <class Type>
 void unorderedLinkedList<Type>::deleteNode(const Type& deleteItem)
 {
-    nodeType<Type> *current; //pointer to traverse the list
-    nodeType<Type> *trailCurrent; //pointer just before current
+    nodeType<Type> *current;
+    nodeType<Type> *trailCurrent;
     bool found;
 
-    if (this->first == nullptr)    //Case 1; the list is empty. 
+    if (this->first == nullptr)
+    {
         cout << "Cannot delete from an empty list." << endl;
+    }
+    else if (this->first->info == deleteItem)
+    {
+        current = this->first;
+        this->first = this->first->link;
+        this->count--;
+
+        if (this->first == nullptr)
+            this->last = nullptr;
+
+        delete current;
+    }
     else
     {
-        if (this->first->info == deleteItem) //Case 2 
+        found = false;
+        trailCurrent = this->first;
+        current = this->first->link;
+
+        while (current != nullptr && !found)
         {
-            current = this->first;
-            this->first = this->first->link;
-            this->count--;
-            if (this->first == nullptr)    //the list has only one node
-                this->last = nullptr;
-            delete current;
-        }
-        else //search the list for the node with the given info
-        {
-            found = false;
-            trailCurrent = this->first;  //set trailCurrent to point
-                                   //to the first node
-            current = this->first->link; //set current to point to 
-                                   //the second node
-
-            while (current != nullptr && !found)
+            if (current->info != deleteItem)
             {
-                if (current->info != deleteItem) 
-                {
-                    trailCurrent = current;
-                    current = current-> link;
-                }
-                else
-                    found = true;
-            }//end while
-
-            if (found) //Case 3; if found, delete the node
-            {
-                trailCurrent->link = current->link;
-                this->count--;
-
-                if (this->last == current)   //node to be deleted 
-                                       //was the last node
-                    this->last = trailCurrent; //update the value 
-                                         //of last
-                delete current;  //delete the node from the list
+                trailCurrent = current;
+                current = current->link;
             }
             else
-                cout << "The item to be deleted is not in "
-                     << "the list." << endl;
-        }//end else
-    }//end else
-}//end deleteNode
+            {
+                found = true;
+            }
+        }
+
+        if (found)
+        {
+            trailCurrent->link = current->link;
+            this->count--;
+
+            if (this->last == current)
+                this->last = trailCurrent;
+
+            delete current;
+        }
+        else
+        {
+            cout << "The item to be deleted is not in the list." << endl;
+        }
+    }
+}
 
 #endif

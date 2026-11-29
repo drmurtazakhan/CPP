@@ -1,53 +1,25 @@
+// File: minimalSpanTreeType.h
 #ifndef H_msTree
-#define H_msTree 
- 
+#define H_msTree
+
 #include <iostream>
 #include <fstream>
-#include <iomanip> 
-#include <cfloat> 
+#include <iomanip>
+#include <cfloat>
+#include <string>
 #include "graphType.h"
 
 using namespace std;
 
-class msTreeType: public graphType
+class msTreeType : public graphType
 {
 public:
     void createSpanningGraph();
-      //Function to create the graph and the weight matrix.
-      //Postcondition: The graph using adjacency lists and 
-      //               its weight matrix is created.
-
     void minimalSpanning(int sVertex);
-      //Function to create a minimal spanning tree with
-      //root as sVertex. 
-      // Postcondition: A minimal spanning tree is created.
-      //                The weight of the edges is also
-      //                saved in the array edgeWeights.
-
     void printTreeAndWeight();
-      //Function to output the edges of the minimal
-      //spanning tree and the weight of the minimal
-      //spanning tree.
-      //Postcondition: The edges of a minimal spanning tree
-      //               and their weights are printed.
 
-    msTreeType(int size = 0); 
-      //Constructor
-      //Postcondition: gSize = 0; maxSize = size;
-      //               graph is an array of pointers to linked
-      //               lists.
-      //               weights is a two-dimensional array to 
-      //               store the weights of the edges.
-      //               edges is an array to store the edges 
-      //               of a minimal spanning tree.
-      //               egdeWeight is an array to store the 
-      //               weights of the edges of a minimal 
-      //               spanning tree.
-
+    msTreeType(int size = 0);
     ~msTreeType();
-      //Destructor
-      //The storage occupied by the vertices and the arrays
-      //weights, edges, and edgeWeights is deallocated.
 
 protected:
     int source;
@@ -58,19 +30,59 @@ protected:
 
 void msTreeType::createSpanningGraph()
 {
-    cout << "Write the definition of the function "
-         << "createSpanningGraph." << endl;
-} //createWeightedGraph
+    ifstream infile;
+    string fileName;
+
+    if (gSize != 0)
+        clearGraph();
+
+    cout << "Enter input file name: ";
+    cin >> fileName;
+    cout << endl;
+
+    infile.open(fileName);
+    if (!infile)
+    {
+        cout << "Cannot open input file." << endl;
+        return;
+    }
+
+    infile >> gSize;
+
+    for (int i = 0; i < gSize; i++)
+        for (int j = 0; j < gSize; j++)
+            weights[i][j] = DBL_MAX;
+
+    for (int index = 0; index < gSize; index++)
+    {
+        int vertex = 0;
+        int adjacentVertex = 0;
+        double weight = 0.0;
+
+        infile >> vertex;
+        infile >> adjacentVertex;
+
+        while (adjacentVertex != -999)
+        {
+            infile >> weight;
+            graph[vertex].insertLast(adjacentVertex);
+            weights[vertex][adjacentVertex] = weight;
+            infile >> adjacentVertex;
+        }
+    }
+
+    infile.close();
+}
 
 void msTreeType::minimalSpanning(int sVertex)
 {
-    int startVertex, endVertex;
+    int startVertex = sVertex;
+    int endVertex = sVertex;
     double minWeight;
 
     source = sVertex;
 
-    bool *mstv;
-    mstv = new bool[gSize];
+    bool *mstv = new bool[gSize];
 
     for (int j = 0; j < gSize; j++)
     {
@@ -87,20 +99,28 @@ void msTreeType::minimalSpanning(int sVertex)
         minWeight = DBL_MAX;
 
         for (int j = 0; j < gSize; j++)
+        {
             if (mstv[j])
+            {
                 for (int k = 0; k < gSize; k++)
+                {
                     if (!mstv[k] && weights[j][k] < minWeight)
                     {
                         endVertex = k;
                         startVertex = j;
                         minWeight = weights[j][k];
                     }
+                }
+            }
+        }
 
         mstv[endVertex] = true;
         edges[endVertex] = startVertex;
         edgeWeights[endVertex] = minWeight;
-    } //end for
-} //end minimalSpanning
+    }
+
+    delete [] mstv;
+}
 
 void msTreeType::printTreeAndWeight()
 {
@@ -114,39 +134,36 @@ void msTreeType::printTreeAndWeight()
         if (edges[j] != j)
         {
             treeWeight = treeWeight + edgeWeights[j];
-            cout << "("<<edges[j] << ", " << j << ")    "
+            cout << "(" << edges[j] << ", " << j << ")    "
                  << edgeWeights[j] << endl;
         }
     }
 
     cout << endl;
-    cout << "Minimal Spanning Tree Weight: " 
-         << treeWeight << endl;
-} //end printTreeAndWeight
+    cout << "Minimal Spanning Tree Weight: " << treeWeight << endl;
+}
 
-    //Constructor
 msTreeType::msTreeType(int size)
-           :graphType(size)
+    : graphType(size)
 {
+    source = 0;
     weights = new double*[size];
 
     for (int i = 0; i < size; i++)
         weights[i] = new double[size];
 
-    edges  = new int[size];
-
+    edges = new int[size];
     edgeWeights = new double[size];
 }
 
-    //Destructor
 msTreeType::~msTreeType()
 {
-    for (int i = 0; i < gSize; i++)
-       delete [] weights[i];
+    for (int i = 0; i < maxSize; i++)
+        delete [] weights[i];
 
     delete [] weights;
     delete [] edges;
-    delete edgeWeights;
+    delete [] edgeWeights;
 }
 
 #endif

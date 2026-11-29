@@ -1,5 +1,4 @@
-// FILE: graphType.h
-// CLASS PROVIDED: graphType (a class for representing a graph)
+// File: graphType.h
 #ifndef H_graph
 #define H_graph
 
@@ -18,17 +17,14 @@ class graphType
 public:
     bool isEmpty() const;
     void createGraph();
-
-    // New overloaded function to allow hardcoding the filename
-    void createGraph(string fileName);
-
     void clearGraph();
     void printGraph() const;
     void depthFirstTraversal();
     void dftAtVertex(int vertex);
     void breadthFirstTraversal();
+
     graphType(int size = 0);
-    ~graphType();
+    virtual ~graphType();
 
 protected:
     int maxSize;
@@ -47,7 +43,14 @@ bool graphType::isEmpty() const
 void graphType::createGraph()
 {
     ifstream infile;
-    char fileName[50];
+    string fileName;
+
+    int index;
+    int vertex;
+    int adjacentVertex;
+
+    if (gSize != 0)
+        clearGraph();
 
     cout << "Enter input file name: ";
     cin >> fileName;
@@ -63,46 +66,7 @@ void graphType::createGraph()
 
     infile >> gSize;
 
-    for (int index = 0; index < gSize; index++)
-    {
-        int vertex;
-        int adjacentVertex;
-
-        infile >> vertex;
-        infile >> adjacentVertex;
-
-        while (adjacentVertex != -999)
-        {
-            graph[vertex].insertLast(adjacentVertex);
-            infile >> adjacentVertex;
-        }
-    }
-
-    infile.close();
-}
-
-// Implementation of the new overloaded function
-void graphType::createGraph(string fileName)
-{
-    ifstream infile;
-    int vertex;
-    int adjacentVertex;
-
-    infile.open(fileName.c_str());
-
-    if (!infile)
-    {
-        cout << "Cannot open input file." << endl;
-        return;
-    }
-
-    // If there is existing data, clear it before loading new file
-    if (gSize != 0)
-        clearGraph();
-
-    infile >> gSize;
-
-    for (int index = 0; index < gSize; index++)
+    for (index = 0; index < gSize; index++)
     {
         infile >> vertex;
         infile >> adjacentVertex;
@@ -139,8 +103,7 @@ void graphType::printGraph() const
 
 void graphType::depthFirstTraversal()
 {
-    bool *visited;
-    visited = new bool[gSize];
+    bool *visited = new bool[gSize];
 
     for (int index = 0; index < gSize; index++)
         visited[index] = false;
@@ -149,43 +112,43 @@ void graphType::depthFirstTraversal()
         if (!visited[index])
             dft(index, visited);
 
-    delete[] visited;
+    delete [] visited;
 }
 
 void graphType::dft(int v, bool visited[])
 {
     visited[v] = true;
-    cout << v << " ";
+    cout << " " << v << " ";
 
     linkedListIterator<int> graphIt;
 
     for (graphIt = graph[v].begin(); graphIt != graph[v].end(); ++graphIt)
     {
-        int w = *graphIt; // get the adjacent vertex
+        int w = *graphIt;
         if (!visited[w])
-            dft(w, visited); // recursively visit the adjacent vertex
+            dft(w, visited);
     }
 }
 
 void graphType::dftAtVertex(int vertex)
 {
-    bool *visited;
-    visited = new bool[gSize];
+    if (vertex < 0 || vertex >= gSize)
+        return;
+
+    bool *visited = new bool[gSize];
 
     for (int index = 0; index < gSize; index++)
         visited[index] = false;
 
     dft(vertex, visited);
 
-    delete[] visited;
+    delete [] visited;
 }
 
 void graphType::breadthFirstTraversal()
 {
     linkedQueueType<int> queue;
-
-    bool *visited;
-    visited = new bool[gSize];
+    bool *visited = new bool[gSize];
 
     for (int ind = 0; ind < gSize; ind++)
         visited[ind] = false;
@@ -193,6 +156,7 @@ void graphType::breadthFirstTraversal()
     linkedListIterator<int> graphIt;
 
     for (int index = 0; index < gSize; index++)
+    {
         if (!visited[index])
         {
             queue.addQueue(index);
@@ -216,21 +180,22 @@ void graphType::breadthFirstTraversal()
                 }
             }
         }
+    }
 
-    delete[] visited;
+    delete [] visited;
 }
 
 graphType::graphType(int size)
 {
     maxSize = size;
     gSize = 0;
-    graph = new unorderedLinkedList<int>[size];
+    graph = (size > 0) ? new unorderedLinkedList<int>[size] : nullptr;
 }
 
 graphType::~graphType()
 {
     clearGraph();
-    delete[] graph;
+    delete [] graph;
 }
 
 #endif

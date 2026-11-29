@@ -1,19 +1,28 @@
+// File: linkedQueue.h
 #ifndef H_linkedQueue
-#define H_linkedQueue 
-  
+#define H_linkedQueue
+
 #include <iostream>
 #include <cassert>
 #include "queueADT.h"
-#include "linkedList.h" // Ensures nodeType is available
 
 using namespace std;
 
+#ifndef H_NodeType
+#define H_NodeType
 template <class Type>
-class linkedQueueType: public queueADT<Type>
+struct nodeType
+{
+    Type info;
+    nodeType<Type> *link;
+};
+#endif
+
+template <class Type>
+class linkedQueueType : public queueADT<Type>
 {
 public:
-    const linkedQueueType<Type>& operator=
-                    (const linkedQueueType<Type>&); 
+    const linkedQueueType<Type>& operator=(const linkedQueueType<Type>&);
     bool isEmptyQueue() const;
     bool isFullQueue() const;
     void initializeQueue();
@@ -21,17 +30,20 @@ public:
     Type back() const;
     void addQueue(const Type& queueElement);
     void deleteQueue();
-    linkedQueueType(); 
-    linkedQueueType(const linkedQueueType<Type>& otherQueue); 
-    ~linkedQueueType(); 
+
+    linkedQueueType();
+    linkedQueueType(const linkedQueueType<Type>& otherQueue);
+    ~linkedQueueType();
 
 private:
-    nodeType<Type> *queueFront; //pointer to the front of the queue
-    nodeType<Type> *queueRear;  //pointer to the rear of the queue
+    void copyQueue(const linkedQueueType<Type>& otherQueue);
+
+    nodeType<Type> *queueFront;
+    nodeType<Type> *queueRear;
 };
 
 template <class Type>
-linkedQueueType<Type>::linkedQueueType() 
+linkedQueueType<Type>::linkedQueueType()
 {
     queueFront = nullptr;
     queueRear = nullptr;
@@ -67,10 +79,7 @@ void linkedQueueType<Type>::initializeQueue()
 template <class Type>
 void linkedQueueType<Type>::addQueue(const Type& newElement)
 {
-    nodeType<Type> *newNode;
-
-    newNode = new nodeType<Type>;
-
+    nodeType<Type> *newNode = new nodeType<Type>;
     newNode->info = newElement;
     newNode->link = nullptr;
 
@@ -90,7 +99,7 @@ template <class Type>
 Type linkedQueueType<Type>::front() const
 {
     assert(queueFront != nullptr);
-    return queueFront->info; 
+    return queueFront->info;
 }
 
 template <class Type>
@@ -104,41 +113,47 @@ template <class Type>
 void linkedQueueType<Type>::deleteQueue()
 {
     nodeType<Type> *temp;
-   
+
     if (!isEmptyQueue())
     {
         temp = queueFront;
         queueFront = queueFront->link;
-
         delete temp;
 
         if (queueFront == nullptr)
             queueRear = nullptr;
     }
     else
+    {
         cout << "Cannot remove from an empty queue" << endl;
+    }
 }
 
 template <class Type>
-linkedQueueType<Type>::~linkedQueueType() 
+void linkedQueueType<Type>::copyQueue(const linkedQueueType<Type>& otherQueue)
+{
+    initializeQueue();
+
+    nodeType<Type> *current = otherQueue.queueFront;
+    while (current != nullptr)
+    {
+        addQueue(current->info);
+        current = current->link;
+    }
+}
+
+template <class Type>
+linkedQueueType<Type>::~linkedQueueType()
 {
     initializeQueue();
 }
 
 template <class Type>
-const linkedQueueType<Type>& linkedQueueType<Type>::operator=
-                    (const linkedQueueType<Type>& otherQueue)
+const linkedQueueType<Type>& linkedQueueType<Type>::operator=(const linkedQueueType<Type>& otherQueue)
 {
     if (this != &otherQueue)
-    {
-        initializeQueue();
-        nodeType<Type> *current = otherQueue.queueFront;
-        while (current != nullptr)
-        {
-            addQueue(current->info);
-            current = current->link;
-        }
-    }
+        copyQueue(otherQueue);
+
     return *this;
 }
 
@@ -147,7 +162,7 @@ linkedQueueType<Type>::linkedQueueType(const linkedQueueType<Type>& otherQueue)
 {
     queueFront = nullptr;
     queueRear = nullptr;
-    *this = otherQueue;
+    copyQueue(otherQueue);
 }
 
 #endif

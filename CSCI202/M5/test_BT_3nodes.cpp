@@ -1,6 +1,6 @@
 // test_BT_3nodes.cpp
-// compile with: g++ test_BT_3nodes.cpp -o test_BT_3nodes.exe
-// execute with: ./test_BT_3nodes.exe
+// Compile: g++ test_BT_3nodes.cpp -o test_BT_3nodes.exe
+// Run: ./test_BT_3nodes.exe
 #include <iostream>
 #include "binaryTree.h"
 

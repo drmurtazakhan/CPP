@@ -52,7 +52,7 @@ void graphType::createGraph()
     if (gSize != 0)
         clearGraph();
 
-    cout << "Enter input file name: ";
+    cout << "Enter input file name, e.g., graphFig20-6.txt: ";
     cin >> fileName;
     cout << endl;
 

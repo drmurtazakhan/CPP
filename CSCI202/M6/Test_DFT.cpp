@@ -13,7 +13,8 @@ int main() {
     graphType myGraph(10);
 
     // 2. Load the graph using the hardcoded file name
-    myGraph.createGraph("graphFig20-6.txt");
+    //myGraph.createGraph("graphFig20-6.txt");
+    myGraph.createGraph();
 
     // 3. Print the Adjacency List to show the graph structure
     cout << "--- Graph Adjacency List ---" << endl;
@@ -28,6 +29,10 @@ int main() {
     // 5. Demonstrate DFT of a specific vertex (e.g., vertex 0)
     cout << "--- Depth First Traversal (Starting from Vertex 0) ---" << endl;
     myGraph.dftAtVertex(0);
+    cout << endl;
+
+    cout << "--- Depth First Traversal (Starting from Vertex 6) ---" << endl;
+    myGraph.dftAtVertex(6);
     cout << endl;
 
     return 0;

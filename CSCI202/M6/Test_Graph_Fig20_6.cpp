@@ -13,7 +13,8 @@ int main() {
     graphType myGraph(10);
 
     // Hardcode the file name here
-    myGraph.createGraph("graphFig20-6.txt");
+    //myGraph.createGraph("graphFig20-6.txt");
+    myGraph.createGraph();
 
     cout << "Graph representation (Adjacency List):" << endl;
     myGraph.printGraph();

@@ -1,4 +1,8 @@
 // File: testProgGraph.cpp
+// Compile: g++ -std=c++17 testProgGraph.cpp weightedGraph.h graphType.h unorderedLinkedList.h topologicalOrder.h -o testProgGraph.exe
+
+// Run: ./testProgGraph.exe
+
 #include <iostream>
 #include "weightedGraph.h"
 #include "topologicalOrder.h"

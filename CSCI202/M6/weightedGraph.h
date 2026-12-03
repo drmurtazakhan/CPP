@@ -34,7 +34,7 @@ void weightedGraphType::createWeightedGraph()
     if (gSize != 0)
         clearGraph();
 
-    cout << "Enter input file name: ";
+    cout << "Enter input file name (e.g., graphFig20-7.txt) : ";
     cin >> fileName;
     cout << endl;
 

@@ -14,6 +14,7 @@ int main()
     weightedGraphType wGraph(10);
     int sourceVertex = 0;
 
+    // Prompts for input file name (enter: graphFig20-7.txt)
     wGraph.createWeightedGraph();
     cout << "Enter source vertex for shortest path: ";
     cin >> sourceVertex;

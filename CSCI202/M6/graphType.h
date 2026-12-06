@@ -17,6 +17,7 @@ class graphType
 public:
     bool isEmpty() const;
     void createGraph();
+    void createGraph(const string& fileName);
     void clearGraph();
     void printGraph() const;
     void depthFirstTraversal();
@@ -42,8 +43,18 @@ bool graphType::isEmpty() const
 
 void graphType::createGraph()
 {
-    ifstream infile;
     string fileName;
+
+    cout << "Enter input file name, e.g., graphFig20-6.txt: ";
+    cin >> fileName;
+    cout << endl;
+
+    createGraph(fileName);
+}
+
+void graphType::createGraph(const string& fileName)
+{
+    ifstream infile;
 
     int index;
     int vertex;
@@ -51,10 +62,6 @@ void graphType::createGraph()
 
     if (gSize != 0)
         clearGraph();
-
-    cout << "Enter input file name, e.g., graphFig20-6.txt: ";
-    cin >> fileName;
-    cout << endl;
 
     infile.open(fileName);
 
@@ -157,11 +164,12 @@ void graphType::breadthFirstTraversal()
 
     for (int index = 0; index < gSize; index++)
     {
+        cout << " [" ;            
         if (!visited[index])
         {
             queue.addQueue(index);
             visited[index] = true;
-            cout << " " << index << " ";
+            cout << " " << index << " ";            
 
             while (!queue.isEmptyQueue())
             {
@@ -180,6 +188,7 @@ void graphType::breadthFirstTraversal()
                 }
             }
         }
+        cout << "]" ;
     }
 
     delete [] visited;

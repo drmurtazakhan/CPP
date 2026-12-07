@@ -1,7 +1,6 @@
-// File: testMinimalSpan.cpp
-// compile: g++ -std=c++17 testMinimalSpan.cpp minimalSpanTreeType.h graphType.h unorderedLinkedList.h -o testMinimalSpan.exe
+// compile: g++ -std=c++17 Test_MST.cpp minimalSpanTreeType.h graphType.h unorderedLinkedList.h -o Test_MST.exe
 
-// run: ./testMinimalSpan.exe
+// run: ./Test_MST.exe
 
 #include <iostream>
 #include "minimalSpanTreeType.h"

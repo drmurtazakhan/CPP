@@ -36,7 +36,7 @@ void msTreeType::createSpanningGraph()
     if (gSize != 0)
         clearGraph();
 
-    cout << "Enter input file name: ";
+    cout << "Enter input file name: (e.g., graphFig20-13.txt) ";
     cin >> fileName;
     cout << endl;
 

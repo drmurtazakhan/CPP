@@ -126,6 +126,7 @@ void weightedGraphType::printShortestDistance(int vertex)
     cout << endl;
 }
 
+// constructor
 weightedGraphType::weightedGraphType(int size)
     : graphType(size)
 {

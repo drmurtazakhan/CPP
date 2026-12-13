@@ -12,6 +12,7 @@ int main()
     msTreeType spanTree(10);
     int sourceVertex = 0;
 
+    // Prompts for input file name (e.g., graphFig20-13.txt)
     spanTree.createSpanningGraph();
     cout << "Enter source vertex: ";
     cin >> sourceVertex;
